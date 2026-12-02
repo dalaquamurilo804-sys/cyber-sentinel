@@ -70,7 +70,7 @@ def parse_snort_json_line(line: str, year: int = 2026, snort_utc_offset: float =
         source="snort",
         src_ip=d["src_addr"],
         dst_ip=d.get("dst_addr", ""),
-        dst_port=d.get("dst_port"),
+        dst_port=_port(d.get("dst_port")),
         kind=d.get("msg", "").strip('"'),
         priority=int(d.get("priority", 3)),
         sid=int(d.get("sid", 0)),
@@ -78,6 +78,15 @@ def parse_snort_json_line(line: str, year: int = 2026, snort_utc_offset: float =
                 "src_port": d.get("src_port")},
         raw=line.rstrip("\n"),
     )
+
+
+def _port(value) -> Optional[int]:
+    """Porta como inteiro de 0 a 65535; qualquer outra coisa vira None (log é entrada não confiável)."""
+    try:
+        p = int(value)
+    except (TypeError, ValueError):
+        return None
+    return p if 0 <= p <= 65535 else None
 
 
 def parse_cowrie_line(line: str) -> Optional[Event]:
@@ -95,7 +104,7 @@ def parse_cowrie_line(line: str) -> Optional[Event]:
         source="cowrie",
         src_ip=d["src_ip"],
         dst_ip=d.get("dst_ip", ""),
-        dst_port=d.get("dst_port"),
+        dst_port=_port(d.get("dst_port")),
         kind=d["eventid"],
         session=d.get("session"),
         detail={k: v for k, v in d.items() if k not in ("eventid", "src_ip", "timestamp")},

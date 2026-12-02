@@ -11,6 +11,18 @@ WEB = Path(__file__).resolve().parent / "web" / "painel.html"
 DATA_TAG = '<script id="dados" type="application/json"></script>'
 
 
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _cell(value):
+    """Evita injeção de fórmula no Excel: os logs vêm de atacantes (honeypot)."""
+    if value is None:
+        return ""
+    if isinstance(value, str) and value.startswith(FORMULA_START):
+        return "'" + value
+    return value
+
+
 def write_events_csv(result: dict, path: Path) -> Path:
     cols = ["t", "fonte", "ip_origem", "ip_destino", "porta", "tipo", "resumo",
             "prioridade", "sessao", "cenario", "integracao"]
@@ -18,7 +30,7 @@ def write_events_csv(result: dict, path: Path) -> Path:
         w = csv.writer(fh, delimiter=";")
         w.writerow(cols)
         for r in result["eventos"]:
-            w.writerow(["" if r[c] is None else r[c] for c in cols])
+            w.writerow([_cell(r[c]) for c in cols])
     return path
 
 
@@ -30,7 +42,7 @@ def write_metrics_csv(result: dict, path: Path) -> Path:
         for view in VIEWS:
             for sid, d in v[view]["por_cenario"].items():
                 tta = d["tempo_ate_alerta_s"]
-                w.writerow([view, sid, d["nome"], int(d["detectado"]), d["alertas"],
+                w.writerow([view, _cell(sid), _cell(d["nome"]), int(d["detectado"]), d["alertas"],
                             "" if tta is None else f"{tta:.3f}".replace(".", ",")])
     return path
 

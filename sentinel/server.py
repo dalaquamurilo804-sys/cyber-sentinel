@@ -55,6 +55,15 @@ def make_handler(out_dir: Path):
         def _error(self, msg: str, status: int = 400):
             self._json({"erro": msg}, status)
 
+        def _local_ok(self) -> bool:
+            """Bloqueia DNS rebinding e CSRF: só aceita Host/Origin do próprio painel."""
+            port = self.server.server_address[1]
+            allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
+            if self.headers.get("Host", "") not in allowed:
+                return False
+            origin = self.headers.get("Origin")
+            return origin is None or origin in {f"http://{h}" for h in allowed}
+
         def _run_dir(self, name: str) -> Path | None:
             if not RUN_RE.match(name):
                 return None
@@ -62,6 +71,8 @@ def make_handler(out_dir: Path):
             return d if (d / "resultado.json").is_file() else None
 
         def do_GET(self):
+            if not self._local_ok():
+                return self._error("origem não permitida", 403)
             path = unquote(urlparse(self.path).path)
             try:
                 if path in ("/", "/index.html"):
@@ -92,6 +103,10 @@ def make_handler(out_dir: Path):
         def do_POST(self):
             if urlparse(self.path).path != "/api/analisar":
                 return self._error("rota não encontrada", 404)
+            if not self._local_ok():
+                return self._error("origem não permitida", 403)
+            if not self.headers.get("Content-Type", "").startswith("application/json"):
+                return self._error("envie JSON (Content-Type: application/json)", 415)
             length = int(self.headers.get("Content-Length") or 0)
             if length <= 0 or length > MAX_BODY:
                 return self._error("envio vazio ou maior que 200 MB", 413)
