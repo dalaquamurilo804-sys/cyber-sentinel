@@ -1,0 +1,26 @@
+{
+  "_aviso": "DADOS DE TESTE FICTÍCIOS - não usar como resultado",
+  "cenarios": [
+    {
+      "id": "C1",
+      "nome": "Cenário 1 (teste)",
+      "ip_origem": "10.10.0.66",
+      "inicio": "2026-10-18T14:00:00Z",
+      "fim": "2026-10-18T14:04:00Z"
+    },
+    {
+      "id": "C2",
+      "nome": "Cenário 2 (teste)",
+      "ip_origem": "10.10.0.66",
+      "inicio": "2026-10-18T14:20:00Z",
+      "fim": "2026-10-18T14:21:30Z"
+    },
+    {
+      "id": "C3",
+      "nome": "Cenário 3 (teste)",
+      "ip_origem": "10.10.0.66",
+      "inicio": "2026-10-18T14:40:00Z",
+      "fim": "2026-10-18T14:45:00Z"
+    }
+  ]
+}

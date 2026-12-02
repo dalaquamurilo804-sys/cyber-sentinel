@@ -1,0 +1,165 @@
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:00:00.400000Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 35231}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:00:00.700000Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:01.658512Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:02.330712Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:02.855096Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:04.020866Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:04.690142Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:05.164339Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:05.641712Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:06.719707Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "username": "teste", "password": "senha007"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:00:07.219707Z", "src_ip": "10.10.0.66", "session": "t1000", "sensor": "cowrie-teste", "duration": 7.2}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:00:12.445789Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 31423}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:00:12.745789Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:13.729574Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:14.558556Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:15.737049Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:16.439877Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:17.281510Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:18.345034Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:19.239850Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:20.329216Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "username": "teste", "password": "senha007"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:00:20.829216Z", "src_ip": "10.10.0.66", "session": "t1001", "sensor": "cowrie-teste", "duration": 7.2}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:00:25.870681Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 32279}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:00:26.170681Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:26.607341Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:27.189660Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:27.821170Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:28.285004Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:28.871237Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:29.352038Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:29.974417Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:00:30.474417Z", "src_ip": "10.10.0.66", "session": "t1002", "sensor": "cowrie-teste", "duration": 6.4}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:00:35.924208Z", "src_ip": "10.10.0.66", "session": "t1003", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 35329}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:00:36.224208Z", "src_ip": "10.10.0.66", "session": "t1003", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:36.920353Z", "src_ip": "10.10.0.66", "session": "t1003", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:37.487959Z", "src_ip": "10.10.0.66", "session": "t1003", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:38.101541Z", "src_ip": "10.10.0.66", "session": "t1003", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:39.250865Z", "src_ip": "10.10.0.66", "session": "t1003", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:00:39.750865Z", "src_ip": "10.10.0.66", "session": "t1003", "sensor": "cowrie-teste", "duration": 4.0}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:00:45.287113Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 50806}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:00:45.587113Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:46.124024Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:47.107325Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:47.638047Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:48.341611Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:49.533230Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:50.445230Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:00:50.945230Z", "src_ip": "10.10.0.66", "session": "t1004", "sensor": "cowrie-teste", "duration": 5.6}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:00:55.843878Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 40626}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:00:56.143878Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:57.218160Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:58.238960Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:58.822198Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:59.247878Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:00:59.900240Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:00.514433Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:01.083219Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:01:01.583219Z", "src_ip": "10.10.0.66", "session": "t1005", "sensor": "cowrie-teste", "duration": 6.4}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:01:09.183587Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 40311}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:01:09.483587Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:10.053688Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:10.853073Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:11.960820Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:12.875101Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:13.389398Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:13.901102Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:14.897093Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:01:15.397093Z", "src_ip": "10.10.0.66", "session": "t1006", "sensor": "cowrie-teste", "duration": 6.4}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:01:20.169934Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 49155}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:01:20.469934Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:21.212681Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:22.079507Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:22.769104Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:23.966965Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:24.477630Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:25.272443Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:26.277069Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:01:26.777069Z", "src_ip": "10.10.0.66", "session": "t1007", "sensor": "cowrie-teste", "duration": 6.4}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:01:33.804789Z", "src_ip": "10.10.0.66", "session": "t1008", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 50560}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:01:34.104789Z", "src_ip": "10.10.0.66", "session": "t1008", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:34.632775Z", "src_ip": "10.10.0.66", "session": "t1008", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:35.577160Z", "src_ip": "10.10.0.66", "session": "t1008", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:36.454287Z", "src_ip": "10.10.0.66", "session": "t1008", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:01:36.954287Z", "src_ip": "10.10.0.66", "session": "t1008", "sensor": "cowrie-teste", "duration": 3.2}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:01:40.647658Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 45337}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:01:40.947658Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:41.770949Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:42.947812Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:44.036436Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:44.445621Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:45.422198Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:46.367566Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:01:46.867566Z", "src_ip": "10.10.0.66", "session": "t1009", "sensor": "cowrie-teste", "duration": 5.6}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:01:51.626358Z", "src_ip": "10.10.0.66", "session": "t1010", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 55185}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:01:51.926358Z", "src_ip": "10.10.0.66", "session": "t1010", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:52.839127Z", "src_ip": "10.10.0.66", "session": "t1010", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:53.328369Z", "src_ip": "10.10.0.66", "session": "t1010", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:54.076181Z", "src_ip": "10.10.0.66", "session": "t1010", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:01:54.839160Z", "src_ip": "10.10.0.66", "session": "t1010", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:01:55.339160Z", "src_ip": "10.10.0.66", "session": "t1010", "sensor": "cowrie-teste", "duration": 4.0}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:02:03.015871Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 38630}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:02:03.315871Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:02:04.493381Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:02:05.502951Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:02:06.309096Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:02:06.794225Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:02:07.694465Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:02:08.767800Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:02:09.573930Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:02:10.073930Z", "src_ip": "10.10.0.66", "session": "t1011", "sensor": "cowrie-teste", "duration": 6.4}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:12:00Z", "src_ip": "10.10.0.10", "session": "mon12", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 49142}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:12:00.300000Z", "src_ip": "10.10.0.10", "session": "mon12", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:12:00.800000Z", "src_ip": "10.10.0.10", "session": "mon12", "sensor": "cowrie-teste", "duration": 0.8}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:20:07.500000Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 56739}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:20:07.800000Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:08.255370Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:09.263852Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:10.276520Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:10.779233Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:11.559459Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:20:12.059459Z", "src_ip": "10.10.0.66", "session": "t2000", "sensor": "cowrie-teste", "duration": 4.8}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:20:16.908084Z", "src_ip": "10.10.0.66", "session": "t2001", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 47290}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:20:17.208084Z", "src_ip": "10.10.0.66", "session": "t2001", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:18.306030Z", "src_ip": "10.10.0.66", "session": "t2001", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:19.044540Z", "src_ip": "10.10.0.66", "session": "t2001", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:19.613979Z", "src_ip": "10.10.0.66", "session": "t2001", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:20.445416Z", "src_ip": "10.10.0.66", "session": "t2001", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:20:20.945416Z", "src_ip": "10.10.0.66", "session": "t2001", "sensor": "cowrie-teste", "duration": 4.0}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:20:27.054933Z", "src_ip": "10.10.0.66", "session": "t2002", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 53361}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:20:27.354933Z", "src_ip": "10.10.0.66", "session": "t2002", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:28.004306Z", "src_ip": "10.10.0.66", "session": "t2002", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:29.200425Z", "src_ip": "10.10.0.66", "session": "t2002", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:20:30.120327Z", "src_ip": "10.10.0.66", "session": "t2002", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:20:30.620327Z", "src_ip": "10.10.0.66", "session": "t2002", "sensor": "cowrie-teste", "duration": 3.2}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:40:02.200000Z", "src_ip": "10.10.0.66", "session": "t3000", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 30689}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:40:02.500000Z", "src_ip": "10.10.0.66", "session": "t3000", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:03.370647Z", "src_ip": "10.10.0.66", "session": "t3000", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:03.954739Z", "src_ip": "10.10.0.66", "session": "t3000", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:04.530913Z", "src_ip": "10.10.0.66", "session": "t3000", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:04.987707Z", "src_ip": "10.10.0.66", "session": "t3000", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:40:05.487707Z", "src_ip": "10.10.0.66", "session": "t3000", "sensor": "cowrie-teste", "duration": 4.0}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:40:10.905428Z", "src_ip": "10.10.0.66", "session": "t3001", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 32208}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:40:11.205428Z", "src_ip": "10.10.0.66", "session": "t3001", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:12.329764Z", "src_ip": "10.10.0.66", "session": "t3001", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:13.417472Z", "src_ip": "10.10.0.66", "session": "t3001", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:13.874158Z", "src_ip": "10.10.0.66", "session": "t3001", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:40:14.374158Z", "src_ip": "10.10.0.66", "session": "t3001", "sensor": "cowrie-teste", "duration": 3.2}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:40:17.040190Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 45906}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:40:17.340190Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:17.911579Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:18.417428Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:19.565839Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "username": "teste", "password": "senha002"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:20.422673Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "username": "teste", "password": "senha003"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:21.200810Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "username": "teste", "password": "senha004"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:22.228506Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "username": "teste", "password": "senha005"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:23.274504Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "username": "teste", "password": "senha006"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:40:23.774504Z", "src_ip": "10.10.0.66", "session": "t3002", "sensor": "cowrie-teste", "duration": 6.4}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:40:26.107373Z", "src_ip": "10.10.0.66", "session": "t3003", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 51593}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:40:26.407373Z", "src_ip": "10.10.0.66", "session": "t3003", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:27.152214Z", "src_ip": "10.10.0.66", "session": "t3003", "sensor": "cowrie-teste", "username": "teste", "password": "senha000"}
+{"eventid": "cowrie.login.failed", "timestamp": "2026-10-18T14:40:27.891077Z", "src_ip": "10.10.0.66", "session": "t3003", "sensor": "cowrie-teste", "username": "teste", "password": "senha001"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:40:28.391077Z", "src_ip": "10.10.0.66", "session": "t3003", "sensor": "cowrie-teste", "duration": 2.4}
+{"eventid": "cowrie.session.connect", "timestamp": "2026-10-18T14:47:00Z", "src_ip": "10.10.0.10", "session": "mon47", "sensor": "cowrie-teste", "dst_ip": "10.10.0.20", "dst_port": 22, "src_port": 45623}
+{"eventid": "cowrie.client.version", "timestamp": "2026-10-18T14:47:00.300000Z", "src_ip": "10.10.0.10", "session": "mon47", "sensor": "cowrie-teste", "version": "SSH-2.0-cliente_teste"}
+{"eventid": "cowrie.session.closed", "timestamp": "2026-10-18T14:47:00.800000Z", "src_ip": "10.10.0.10", "session": "mon47", "sensor": "cowrie-teste", "duration": 0.8}

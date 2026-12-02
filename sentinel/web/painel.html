@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Sentinel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --page: #eef1f2;
+  --surface: #fbfcfc;
+  --ink: #13202b;
+  --ink-2: #4b5866;
+  --muted: #74808b;
+  --line: #dde3e7;
+  --axis: #c2cbd2;
+  --band: #e4eaee;
+  --band-ink: #5d6a76;
+  --snort: #2a78d6;
+  --cowrie: #eb6834;
+  --integrado: #1baf7a;
+  --uniao: #9aa5ae;
+  --good: #0ca30c;
+  --good-ink: #006300;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --focus: #2a78d6;
+  --btn: #13202b;
+  --btn-ink: #fbfcfc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0f1418; --surface: #161c21; --ink: #eef2f5; --ink-2: #b4bec7; --muted: #85909a;
+    --line: #26303a; --axis: #364350; --band: #1f2830; --band-ink: #a3afba;
+    --snort: #3987e5; --cowrie: #d95926; --integrado: #199e70; --uniao: #6c7883;
+    --good-ink: #0ca30c; --focus: #5598e7; --btn: #eef2f5; --btn-ink: #161c21;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0f1418; --surface: #161c21; --ink: #eef2f5; --ink-2: #b4bec7; --muted: #85909a;
+  --line: #26303a; --axis: #364350; --band: #1f2830; --band-ink: #a3afba;
+  --snort: #3987e5; --cowrie: #d95926; --integrado: #199e70; --uniao: #6c7883;
+  --good-ink: #0ca30c; --focus: #5598e7; --btn: #eef2f5; --btn-ink: #161c21;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 400 15px/1.55 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variation-settings: "wdth" 100;
+}
+.cond { font-stretch: 78%; font-variation-settings: "wdth" 78; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .wrap { padding: 0 16px; } }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* barra superior */
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.top .wrap { display: flex; align-items: center; gap: 16px; min-height: 60px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: .01em; margin-right: auto; }
+.brand svg { flex: none; }
+.brand small { font-weight: 400; color: var(--muted); font-size: 13px; letter-spacing: 0; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+  font-weight: 550; font-size: 14px; text-decoration: none; white-space: nowrap;
+}
+.btn:hover { border-color: var(--axis); }
+.btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.btn.primary:hover { opacity: .9; }
+.btn[disabled] { opacity: .5; cursor: progress; }
+.btn.icon { width: 36px; padding: 0; justify-content: center; }
+.menu { position: relative; }
+.menu-list {
+  position: absolute; right: 0; top: 42px; z-index: 20; min-width: 240px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(10, 20, 30, .14);
+}
+.menu-list a { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+.menu-list a:hover, .menu-list a:focus-visible { background: var(--band); }
+.menu-list a span { color: var(--muted); }
+
+/* aviso de dados de teste */
+.notice { background: color-mix(in srgb, var(--warning) 22%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--warning) 55%, var(--surface)); }
+.notice .wrap { display: flex; gap: 10px; align-items: center; padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+.notice svg { flex: none; }
+
+/* cabeçalho da análise */
+.lead { padding: 40px 0 8px; }
+.lead h1 { margin: 0; font-weight: 640; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.12; max-width: 34ch; letter-spacing: -.005em; }
+.lead p { margin: 12px 0 0; color: var(--ink-2); max-width: 75ch; }
+.meta { margin-top: 14px; display: flex; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.meta b { color: var(--ink-2); font-weight: 550; }
+
+/* blocos */
+section { padding: 36px 0 0; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+h2 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 640; }
+.sec-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; max-width: 72ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.hero-panel { padding: 18px 20px 12px; border-radius: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+h3 { margin: 0 0 4px; font-size: 16px; font-weight: 620; }
+.panel > .hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+
+/* legenda */
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.key { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.key.line { width: 16px; height: 2px; border-radius: 1px; }
+.key.ring { background: var(--surface) !important; border: 2px solid var(--ink-2); width: 9px; height: 9px; }
+.key.tick { width: 3px; height: 12px; border-radius: 1px; background: var(--ink-2); }
+.k-snort { background: var(--snort); } .k-cowrie { background: var(--cowrie); }
+.k-integrado { background: var(--integrado); } .k-uniao { background: var(--uniao); }
+
+/* gráficos nunca alargam a página; são redesenhados na largura do contêiner */
+#timeline, #fp-chart, #fn-chart, #vol-chart { overflow: hidden; min-width: 0; }
+.grid2 > *, main, .wrap { min-width: 0; }
+@media (max-width: 640px) { .q1 td small { display: none; } .q1 td:first-child { min-width: 120px; } }
+
+/* svg */
+svg text { fill: var(--muted); font-size: 12px; font-family: inherit; }
+svg .lane-label { fill: var(--ink-2); font-size: 13px; font-weight: 550; }
+svg .band { fill: var(--band); }
+svg .band-label { fill: var(--band-ink); font-size: 12px; font-weight: 600; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .val { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.f-snort { fill: var(--snort); } .f-cowrie { fill: var(--cowrie); } .f-integrado { fill: var(--integrado); } .f-uniao { fill: var(--uniao); }
+.s-snort { stroke: var(--snort); } .s-cowrie { stroke: var(--cowrie); } .s-integrado { stroke: var(--integrado); }
+.ring { fill: var(--surface); stroke-width: 1.6; }
+.cross { stroke: var(--ink-2); stroke-width: 1; }
+.dot { stroke: var(--surface); stroke-width: 2; }
+.timeline-svg .marks { animation: sweep 900ms cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .timeline-svg .marks { animation: none; } }
+
+/* tooltip */
+#tip {
+  position: fixed; z-index: 50; pointer-events: none; max-width: 300px; padding: 9px 11px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(10, 20, 30, .16); font-size: 13px; line-height: 1.45; display: none;
+}
+#tip b { font-weight: 620; }
+#tip .row { display: flex; align-items: center; gap: 7px; }
+#tip .muted { color: var(--muted); }
+
+/* tabelas */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.q1 td:first-child { font-weight: 550; }
+.q1 small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
+.q1 .hl { background: color-mix(in srgb, var(--integrado) 9%, transparent); }
+.th-key { display: inline-flex; align-items: center; gap: 7px; }
+.q1 tfoot td { border-top: 1px solid var(--axis); border-bottom: 0; color: var(--ink-2); font-size: 13.5px; }
+
+/* barras horizontais (volume por tipo) */
+.hbars { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: 8px 14px; align-items: center; font-size: 13.5px; }
+.hbars .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.hbars .lbl .key { flex: none; }
+.hbars .track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hbars .bar { height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.hbars .v { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* status */
+.status { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; white-space: nowrap; }
+.status.ok { color: var(--good-ink); } .status.bad { color: var(--critical); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; background: var(--band); color: var(--ink-2); white-space: nowrap; }
+.src { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+code { font-size: 12.5px; word-break: break-all; }
+
+/* filtros */
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters select, .filters input, .field input, .field select {
+  height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 10px; min-width: 0;
+}
+.filters input { flex: 1 1 200px; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+
+/* formulário */
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 820px) { .form-grid { grid-template-columns: 1fr; } }
+.drop {
+  position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 128px; padding: 16px;
+  border: 1.5px dashed var(--axis); border-radius: 12px; background: var(--surface); cursor: pointer;
+}
+.drop:hover, .drop.over { border-color: var(--ink-2); }
+.drop.filled { border-style: solid; border-color: var(--line); }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.drop strong { font-weight: 620; display: flex; align-items: center; gap: 8px; }
+.drop .d { color: var(--muted); font-size: 13px; }
+.drop .file { margin-top: auto; font-size: 13px; color: var(--ink-2); word-break: break-all; }
+.params { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 18px; }
+@media (max-width: 980px) { .params { grid-template-columns: repeat(2, 1fr); } }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--ink-2); }
+.field span { font-weight: 550; }
+.field em { font-style: normal; color: var(--muted); font-size: 12px; }
+.actions { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+.err { color: var(--critical); font-size: 14px; display: flex; gap: 8px; align-items: start; margin-top: 12px; }
+.runs { list-style: none; margin: 0; padding: 0; }
+.runs li + li { border-top: 1px solid var(--line); }
+.runs button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 6px; cursor: pointer; border-radius: 6px; font-size: 14px; }
+.runs button:hover, .runs button:focus-visible { background: var(--band); }
+.runs span { color: var(--muted); }
+.empty { color: var(--muted); font-size: 14px; }
+footer { padding: 48px 0 40px; color: var(--muted); font-size: 13px; }
+[hidden] { display: none !important; }
+@media print {
+  .top .btn, .menu, #view-form, .filters, .pager, #verify-btn { display: none !important; }
+  body { background: #fff; }
+  .panel { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="5" y="8" width="2" height="10" rx="1" fill="var(--snort)"/>
+        <rect x="9" y="11" width="2" height="7" rx="1" fill="var(--snort)"/>
+        <circle cx="16" cy="13" r="2.4" fill="var(--cowrie)"/>
+        <rect x="20" y="6" width="2" height="12" rx="1" fill="var(--integrado)"/>
+      </svg>
+      <span class="cond">Cyber Sentinel</span>
+      <small id="run-label"></small>
+    </div>
+    <button class="btn" id="new-btn" type="button" hidden>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Nova análise
+    </button>
+    <div class="menu" id="dl-menu" hidden>
+      <button class="btn" id="dl-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v8m0 0L3.5 5.5M7 9l3.5-3.5M1.5 12.5h11" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Baixar
+      </button>
+      <div class="menu-list" id="dl-list" role="menu" hidden></div>
+    </div>
+    <button class="btn icon" id="theme-btn" type="button" aria-label="Alternar tema claro ou escuro">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="notice" id="example-notice" role="status" hidden>
+  <div class="wrap">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5 17 16H1z" fill="var(--warning)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 6.5v4.2M9 12.8v.2" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span><b>Dados de teste fictícios.</b> Servem para conferir o software. Não use estes números como resultado do artigo.</span>
+  </div>
+</div>
+
+<main>
+  <!-- formulário -->
+  <div id="view-form" class="wrap" hidden>
+    <div class="lead">
+      <h1 class="cond">Carregue os logs de uma série de testes</h1>
+      <p>O painel lê os alertas do Snort e as sessões do Cowrie, encaixa cada evento nos cenários que você executou e calcula as métricas do Quadro 1. Os arquivos ficam no seu computador; nada é enviado para fora.</p>
+    </div>
+    <section>
+      <form id="form" novalidate>
+        <div class="form-grid">
+          <label class="drop" data-key="snort">
+            <input type="file" accept=".txt,.log,.json,.fast,*/*" aria-label="Log do Snort">
+            <strong><span class="key k-snort"></span>Log do Snort</strong>
+            <span class="d">Arquivo <i>alert_fast</i> ou <i>alert_json</i>. Rode o Snort com -U e -y.</span>
+            <span class="file">Arraste aqui ou clique para escolher</span>
+          </label>
+          <label class="drop" data-key="cowrie">
+            <input type="file" accept=".json,.log,.txt,*/*" aria-label="Log do Cowrie">
+            <strong><span class="key k-cowrie"></span>Log do Cowrie</strong>
+            <span class="d">O arquivo <i>cowrie.json</i>, uma linha por evento.</span>
+            <span class="file">Arraste aqui ou clique para escolher</span>
+          </label>
+          <label class="drop" data-key="cenarios">
+            <input type="file" accept=".json" aria-label="Arquivo de cenários">
+            <strong>Cenários executados</strong>
+            <span class="d">JSON com id, IP de origem, início e fim (UTC) de cada cenário. Modelo em <i>cenarios.modelo.json</i>.</span>
+            <span class="file">Arraste aqui ou clique para escolher</span>
+          </label>
+        </div>
+        <div class="params">
+          <label class="field"><span>Tolerância</span>
+            <input name="tolerancia_s" type="number" min="0" step="0.5" value="5" inputmode="decimal">
+            <em>segundos antes e depois de cada cenário</em></label>
+          <label class="field"><span>Janela de corroboração</span>
+            <input name="corroboracao_s" type="number" min="0" step="1" value="60" inputmode="decimal">
+            <em>segundos entre o alerta do Snort e o evento do Cowrie</em></label>
+          <label class="field"><span>Manter sem corroboração</span>
+            <select name="prioridade_sem_corroboracao">
+              <option value="0">Nenhum alerta</option>
+              <option value="1" selected>Prioridade 1</option>
+              <option value="2">Prioridade 1 e 2</option>
+              <option value="3">Prioridade 1 a 3</option>
+            </select>
+            <em>alertas do Snort aceitos mesmo sem o Cowrie</em></label>
+          <label class="field"><span>Fuso do Snort</span>
+            <input name="snort_utc_offset" type="number" step="0.5" value="0" inputmode="decimal">
+            <em>horas; 0 se rodou com -U</em></label>
+          <label class="field"><span>Ano</span>
+            <input name="ano" type="number" min="2000" max="2100" value="2026" inputmode="numeric">
+            <em>se o Snort não rodou com -y</em></label>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="run-btn" type="submit">Analisar</button>
+          <button class="btn" id="example-btn" type="button">Usar dados de teste</button>
+          <button class="btn" id="cancel-btn" type="button" hidden>Voltar para a análise</button>
+        </div>
+        <div class="err" id="form-err" role="alert" hidden></div>
+      </form>
+    </section>
+    <section id="runs-sec" hidden>
+      <div class="sec-head"><div><h2>Análises anteriores</h2><p>Cada análise fica numa pasta própria, com os logs, os resultados e os hashes.</p></div></div>
+      <div class="panel"><ul class="runs" id="runs"></ul></div>
+    </section>
+  </div>
+
+  <!-- resultado -->
+  <div id="view-result" class="wrap" hidden>
+    <div class="lead">
+      <h1 class="cond" id="headline"></h1>
+      <p id="subline"></p>
+      <div class="meta" id="meta"></div>
+    </div>
+
+    <section aria-labelledby="t-timeline">
+      <div class="sec-head">
+        <div><h2 id="t-timeline">Linha do tempo</h2>
+        <p>Cada faixa cinza é a janela de um cenário. Traços dentro dela são detecções; círculos vazados são eventos fora de qualquer cenário, contados como falsos positivos.</p></div>
+      </div>
+      <div class="panel hero-panel">
+        <div class="legend">
+          <span><span class="key tick"></span>Evento dentro de um cenário</span>
+          <span><span class="key ring"></span>Evento fora de cenário</span>
+        </div>
+        <div id="timeline"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-q1">
+      <div class="sec-head">
+        <div><h2 id="t-q1">Quadro 1 – Métricas de avaliação</h2>
+        <p>União soma as duas ferramentas sem cruzar nada. Integrado aplica a correlação: só ficam os alertas do Snort confirmados pelo Cowrie, além dos de prioridade alta.</p></div>
+        <button class="btn" id="copy-btn" type="button">Copiar tabela</button>
+      </div>
+      <div class="panel" style="padding:6px 8px">
+        <div class="table-wrap"><table class="q1" id="q1"></table></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-err">
+      <div class="sec-head"><div><h2 id="t-err">Falsos positivos e falsos negativos</h2>
+        <p>Falso positivo: evento sem cenário correspondente. Falso negativo: cenário sem nenhum evento.</p></div></div>
+      <div class="grid2">
+        <div class="panel"><h3>Falsos positivos</h3><p class="hint">eventos por visão</p><div id="fp-chart"></div></div>
+        <div class="panel"><h3>Falsos negativos</h3><p class="hint">cenários não detectados por visão</p><div id="fn-chart"></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-vol">
+      <div class="sec-head"><div><h2 id="t-vol">Volume de alertas ao longo do tempo</h2><p id="vol-sub"></p></div></div>
+      <div class="panel">
+        <div class="legend">
+          <span><span class="key line k-snort"></span>Snort</span>
+          <span><span class="key line k-cowrie"></span>Cowrie</span>
+          <span><span class="key line k-integrado"></span>Integrado</span>
+        </div>
+        <div id="vol-chart"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-type">
+      <div class="sec-head"><div><h2 id="t-type">Volume por tipo de alerta</h2><p>Os tipos mais frequentes em cada ferramenta.</p></div></div>
+      <div class="panel">
+        <div class="legend"><span><span class="key k-snort"></span>Snort</span><span><span class="key k-cowrie"></span>Cowrie</span></div>
+        <div class="hbars" id="type-chart"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-scn">
+      <div class="sec-head"><div><h2 id="t-scn">Por cenário</h2><p>Alertas e tempo até o primeiro alerta em cada cenário.</p></div></div>
+      <div class="panel" style="padding:6px 8px"><div class="table-wrap"><table id="scn"></table></div></div>
+    </section>
+
+    <section aria-labelledby="t-ev">
+      <div class="sec-head"><div><h2 id="t-ev">Eventos</h2><p id="ev-sub"></p></div></div>
+      <div class="panel">
+        <div class="filters">
+          <select id="f-src" aria-label="Fonte"><option value="">Todas as fontes</option><option value="snort">Snort</option><option value="cowrie">Cowrie</option></select>
+          <select id="f-scn" aria-label="Cenário"></select>
+          <select id="f-int" aria-label="Situação na integração">
+            <option value="">Integrados e descartados</option><option value="in">Só os que entram na integração</option><option value="out">Só os descartados</option>
+          </select>
+          <input id="f-q" type="search" placeholder="Buscar por IP, tipo ou conteúdo" aria-label="Buscar">
+        </div>
+        <div class="table-wrap"><table id="ev"></table></div>
+        <div class="pager"><span id="pg-info"></span><span style="display:flex;gap:8px"><button class="btn" id="pg-prev" type="button">Anterior</button><button class="btn" id="pg-next" type="button">Próxima</button></span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-int">
+      <div class="sec-head">
+        <div><h2 id="t-int">Integridade dos arquivos</h2><p id="int-sub">SHA-256 de cada arquivo, calculado ao fim da análise (seção 4.3).</p></div>
+        <button class="btn" id="verify-btn" type="button" hidden>Verificar agora</button>
+      </div>
+      <div class="panel" style="padding:6px 8px"><div class="table-wrap"><table id="hashes"></table></div></div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Cyber Sentinel · Snort IDS + Cowrie em Debian GNU/Linux · FATEC</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script id="dados" type="application/json"></script>
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const VIEWS = ["snort", "cowrie", "uniao", "integrado"];
+const LABEL = { snort: "Snort", cowrie: "Cowrie", uniao: "União", integrado: "Integrado" };
+const PAGE = 50;
+const state = { R: null, server: false, example: false, files: {}, page: 0, filtered: [] };
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = (v, d = 0) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtS = v => v == null ? "—" : (v < 0 ? "−" : "") + nf(Math.abs(v), 2) + " s";
+const fmtPct = v => nf(v * 100, 0) + "%";
+const hms = ms => new Date(ms).toISOString().slice(11, 19);
+const hm = ms => new Date(ms).toISOString().slice(11, 16);
+const plural = (n, a, b) => `${nf(n)} ${n === 1 ? a : b}`;
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function niceStep(range, target) {
+  const raw = range / Math.max(target, 1), p = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const n = raw / p;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+}
+function yTicks(max, target = 4) {
+  if (max <= 0) return [0, 1];
+  const st = Math.max(1, niceStep(max, target));
+  const top = Math.ceil(max / st) * st, out = [];
+  for (let v = 0; v <= top + 1e-9; v += st) out.push(v);
+  return out;
+}
+const TSTEPS = [1, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400].map(s => s * 1000);
+function timeTicks(t0, t1, target) {
+  const st = TSTEPS.find(s => (t1 - t0) / s <= target) || TSTEPS[TSTEPS.length - 1];
+  const out = [];
+  for (let t = Math.ceil(t0 / st) * st; t <= t1; t += st) out.push(t);
+  return { ticks: out, fmt: st < 60000 ? hms : hm };
+}
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(html, x, y) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect(), pad = 14;
+  let left = x + pad, top = y + pad;
+  if (left + r.width > innerWidth - 8) left = x - r.width - pad;
+  if (top + r.height > innerHeight - 8) top = y - r.height - pad;
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+const keyDot = k => `<span class="key k-${k}"></span>`;
+const route = e => esc(e.ip_origem) + (e.ip_destino ? " → " + esc(e.ip_destino) + (e.porta ? ":" + e.porta : "") : "");
+
+/* ---------- preparação ---------- */
+function prepare(R) {
+  R._ev = R.eventos.map((e, i) => ({ ...e, i, ms: Date.parse(e.t) }));
+  R._scn = R.cenarios.map(s => ({ ...s, a: Date.parse(s.inicio), b: Date.parse(s.fim) }));
+  const all = R._ev.map(e => e.ms).concat(R._scn.flatMap(s => [s.a, s.b]));
+  let t0 = Math.min(...all), t1 = Math.max(...all);
+  if (t1 - t0 < 10000) { t0 -= 5000; t1 += 5000; }
+  const pad = (t1 - t0) * 0.015;
+  R._t0 = t0 - pad; R._t1 = t1 + pad;
+  R._lanes = {
+    snort: R._ev.filter(e => e.fonte === "snort"),
+    cowrie: R._ev.filter(e => e.fonte === "cowrie"),
+    integrado: R._ev.filter(e => e.integracao),
+  };
+  return R;
+}
+
+/* ---------- cabeçalho ---------- */
+function renderLead(R) {
+  const m = R.metricas, v = m.visoes, I = v.integrado, U = v.uniao, n = m.total_cenarios;
+  let h = `A integração detectou ${nf(I.detectados)} de ${plural(n, "cenário", "cenários")}`;
+  if (U.falsos_positivos === 0) h += " e nenhuma das ferramentas gerou falso positivo.";
+  else if (m.reducao_fp > 0) h += ` e reduziu os falsos positivos de ${nf(U.falsos_positivos)} para ${nf(I.falsos_positivos)}.`;
+  else h += `, sem reduzir os ${nf(U.falsos_positivos)} falsos positivos.`;
+  $("#headline").textContent = h;
+
+  const parts = [];
+  if (m.reducao_fp != null) parts.push(`Em relação à soma das duas ferramentas, ${fmtPct(m.reducao_fp)} dos falsos positivos foram eliminados.`);
+  if (I.tempo_medio_alerta_s != null)
+    parts.push(`Tempo médio até o primeiro alerta: ${fmtS(I.tempo_medio_alerta_s)} na integração, ${fmtS(v.snort.tempo_medio_alerta_s)} no Snort e ${fmtS(v.cowrie.tempo_medio_alerta_s)} no Cowrie.`);
+  const g = m.integracao;
+  if (g.snort_total) parts.push(`Dos ${nf(g.snort_total)} alertas do Snort, ${nf(g.snort_corroborados)} ${g.snort_corroborados === 1 ? "foi confirmado" : "foram confirmados"} pelo Cowrie, ${nf(g.snort_por_prioridade)} ${g.snort_por_prioridade === 1 ? "entrou" : "entraram"} pela prioridade e ${nf(g.snort_descartados)} ${g.snort_descartados === 1 ? "foi descartado" : "foram descartados"}.`);
+  $("#subline").textContent = parts.join(" ");
+
+  const p = m.parametros, prio = p.prioridade_sem_corroboracao;
+  $("#meta").innerHTML = [
+    ["Análise", R.pasta || "—"],
+    ["Tolerância", `±${nf(p.tolerancia_s, 1)} s`],
+    ["Corroboração", `±${nf(p.corroboracao_s, 0)} s`],
+    ["Sem corroboração", prio ? `prioridade até ${prio}` : "nenhum alerta"],
+    ["Gerado em", R.gerado_em.replace("T", " ").slice(0, 16) + " UTC"],
+  ].map(([k, val]) => `<span>${k} <b>${esc(val)}</b></span>`).join("");
+}
+
+/* ---------- linha do tempo (destaque) ---------- */
+function renderTimeline(R) {
+  const box = $("#timeline"); box.innerHTML = "";
+  const W = Math.max(box.clientWidth, 320), narrow = W < 560;
+  const L = narrow ? 92 : 100, Rm = 12, T = 30, LH = 50, B = 28, H = T + LH * 3 + B;
+  const x = ms => L + (ms - R._t0) / (R._t1 - R._t0) * (W - L - Rm);
+  const s = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: "timeline-svg", role: "img",
+    "aria-label": "Linha do tempo dos eventos de Snort, Cowrie e da integração, com as janelas dos cenários" }, box);
+
+  for (const c of R._scn) {
+    const x0 = x(c.a), x1 = Math.max(x(c.b), x0 + 3);
+    el("rect", { x: x0, y: T - 8, width: x1 - x0, height: LH * 3 + 8, rx: 4, class: "band" }, s);
+    el("text", { x: x0 + 5, y: T - 14, class: "band-label" }, s).textContent = c.id;
+  }
+  const { ticks, fmt } = timeTicks(R._t0, R._t1, Math.floor((W - L) / 90));
+  for (const t of ticks) {
+    el("line", { x1: x(t), x2: x(t), y1: T + LH * 3, y2: T + LH * 3 + 5, class: "axis" }, s);
+    el("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, s).textContent = fmt(t);
+  }
+  el("line", { x1: L, x2: W - Rm, y1: T + LH * 3 + 0.5, y2: T + LH * 3 + 0.5, class: "axis" }, s);
+
+  const lanes = [["snort", "Snort"], ["cowrie", "Cowrie"], ["integrado", "Integrado"]];
+  const marks = el("g", { class: "marks" }, s);
+  lanes.forEach(([k, label], li) => {
+    const y0 = T + li * LH;
+    if (li) el("line", { x1: L, x2: W - Rm, y1: y0 + 0.5, y2: y0 + 0.5, class: "grid" }, s);
+    el("circle", { cx: 10, cy: y0 + LH / 2, r: 4.5, class: `f-${k}` }, s);
+    el("text", { x: 21, y: y0 + LH / 2 + 4.5, class: "lane-label" }, s).textContent = label;
+    const g = el("g", {}, marks);
+    // traços primeiro, círculos (FP) por cima com anel na cor da superfície
+    for (const e of R._lanes[k]) if (e.cenario)
+      el("rect", { x: x(e.ms) - 1, y: y0 + 11, width: 2, height: LH - 22, rx: 1, class: `f-${k}` }, g);
+    for (const e of R._lanes[k]) if (!e.cenario)
+      el("circle", { cx: x(e.ms), cy: y0 + LH / 2, r: 4, class: `ring s-${k}` }, g);
+  });
+
+  const cursor = el("line", { y1: T - 8, y2: T + LH * 3, class: "cross", visibility: "hidden" }, s);
+  const hit = el("rect", { x: L, y: T - 8, width: W - L - Rm, height: LH * 3 + 8, fill: "transparent" }, s);
+  const arr = lanes.map(([k]) => R._lanes[k]);
+  hit.addEventListener("pointermove", ev => {
+    const r = s.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+    const li = Math.min(2, Math.max(0, Math.floor((py - T) / LH)));
+    const ms = R._t0 + (px - L) / (W - L - Rm) * (R._t1 - R._t0);
+    const list = arr[li];
+    let lo = 0, hi = list.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; list[mid].ms < ms ? lo = mid + 1 : hi = mid; }
+    const cand = [list[lo - 1], list[lo]].filter(Boolean).sort((a, b) => Math.abs(a.ms - ms) - Math.abs(b.ms - ms))[0];
+    const scn = R._scn.find(c => ms >= c.a && ms <= c.b);
+    if (cand && Math.abs(x(cand.ms) - px) <= 8) {
+      const near = list.filter(e => Math.abs(x(e.ms) - x(cand.ms)) <= 2).length;
+      cursor.setAttribute("x1", x(cand.ms)); cursor.setAttribute("x2", x(cand.ms)); cursor.setAttribute("visibility", "visible");
+      showTip(`<div class="row">${keyDot(lanes[li][0])}<b>${esc(lanes[li][1])}</b><span class="muted">${hms(cand.ms)} UTC</span></div>
+        <div>${esc(cand.resumo)}</div>
+        <div class="muted">${route(cand)}</div>
+        <div>${cand.cenario ? "Cenário " + esc(cand.cenario) : "Fora de cenário (falso positivo)"}</div>
+        ${near > 1 ? `<div class="muted">+${near - 1} evento(s) no mesmo ponto</div>` : ""}`, ev.clientX, ev.clientY);
+    } else if (scn) {
+      cursor.setAttribute("visibility", "hidden");
+      const v = R.metricas.visoes;
+      showTip(`<b>${esc(scn.id)} · ${esc(scn.nome)}</b><div class="muted">${hms(scn.a)}–${hms(scn.b)} UTC, origem ${esc(scn.ip_origem)}</div>
+        ${["snort", "cowrie", "integrado"].map(k => `<div class="row">${keyDot(k)}${LABEL[k]}: ${nf(v[k].por_cenario[scn.id].alertas)} eventos, 1º em ${fmtS(v[k].por_cenario[scn.id].tempo_ate_alerta_s)}</div>`).join("")}`, ev.clientX, ev.clientY);
+    } else { cursor.setAttribute("visibility", "hidden"); hideTip(); }
+  });
+  hit.addEventListener("pointerleave", () => { cursor.setAttribute("visibility", "hidden"); hideTip(); });
+}
+
+/* ---------- Quadro 1 ---------- */
+function q1Rows(R) {
+  const v = R.metricas.visoes, n = R.metricas.total_cenarios;
+  return [
+    ["Taxa de detecção", "cenários detectados ÷ total", k => `${fmtPct(v[k].taxa_deteccao)} <small>${nf(v[k].detectados)} de ${nf(n)}</small>`, k => fmtPct(v[k].taxa_deteccao)],
+    ["Falsos positivos (FP)", "eventos sem cenário correspondente", k => nf(v[k].falsos_positivos), k => v[k].falsos_positivos],
+    ["Falsos negativos (FN)", "cenários sem nenhum evento", k => nf(v[k].falsos_negativos), k => v[k].falsos_negativos],
+    ["Tempo médio de alerta", "início do cenário até o 1º evento", k => fmtS(v[k].tempo_medio_alerta_s), k => fmtS(v[k].tempo_medio_alerta_s)],
+    ["Volume de alertas", "total de eventos na visão", k => nf(v[k].volume_total), k => v[k].volume_total],
+  ];
+}
+function renderQ1(R) {
+  const rows = q1Rows(R), m = R.metricas;
+  const head = `<thead><tr><th>Métrica</th>${VIEWS.map(k => `<th class="n${k === "integrado" ? " hl" : ""}"><span class="th-key">${keyDot(k)}${LABEL[k]}</span></th>`).join("")}</tr></thead>`;
+  const body = rows.map(([name, desc, f]) => `<tr><td>${name}<small>${desc}</small></td>${VIEWS.map(k => `<td class="n${k === "integrado" ? " hl" : ""}">${f(k)}</td>`).join("")}</tr>`).join("");
+  const foot = m.reducao_fp == null ? "" :
+    `<tfoot><tr><td colspan="5">Redução de falsos positivos da integração em relação à união: <b>${fmtPct(m.reducao_fp)}</b> (${nf(m.visoes.uniao.falsos_positivos)} → ${nf(m.visoes.integrado.falsos_positivos)}).</td></tr></tfoot>`;
+  $("#q1").innerHTML = head + `<tbody>${body}</tbody>` + foot;
+}
+async function copyQ1() {
+  const R = state.R, rows = q1Rows(R);
+  const tsv = ["Métrica\t" + VIEWS.map(k => LABEL[k]).join("\t"),
+    ...rows.map(([n, , , t]) => n + "\t" + VIEWS.map(k => typeof t(k) === "number" ? nf(t(k)) : t(k)).join("\t"))].join("\n");
+  const html = `<table border="1" cellpadding="4" style="border-collapse:collapse;font-family:Arial;font-size:10pt"><tr><th>Métrica</th>${VIEWS.map(k => `<th>${LABEL[k]}</th>`).join("")}</tr>` +
+    rows.map(([n, , , t]) => `<tr><td>${n}</td>${VIEWS.map(k => `<td align="right">${esc(typeof t(k) === "number" ? nf(t(k)) : t(k))}</td>`).join("")}</tr>`).join("") + "</table>";
+  const btn = $("#copy-btn");
+  try {
+    if (window.ClipboardItem && navigator.clipboard?.write)
+      await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([tsv], { type: "text/plain" }) })]);
+    else await navigator.clipboard.writeText(tsv);
+    btn.textContent = "Tabela copiada";
+  } catch { btn.textContent = "Não foi possível copiar"; }
+  setTimeout(() => { btn.textContent = "Copiar tabela"; }, 2200);
+}
+
+/* ---------- colunas (FP / FN) ---------- */
+function renderColumns(boxSel, R, field, unitOne, unitMany) {
+  const box = $(boxSel); box.innerHTML = "";
+  const W = Math.max(box.clientWidth, 260), H = 210, L = 34, Rm = 8, T = 22, B = 30;
+  const v = R.metricas.visoes, vals = VIEWS.map(k => v[k][field]);
+  const ticks = yTicks(Math.max(...vals, 1)), top = ticks[ticks.length - 1];
+  const y = val => T + (1 - val / top) * (H - T - B);
+  const s = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": VIEWS.map((k, i) => `${LABEL[k]}: ${vals[i]}`).join(", ") }, box);
+  for (const t of ticks) {
+    el("line", { x1: L, x2: W - Rm, y1: y(t) + .5, y2: y(t) + .5, class: t === 0 ? "axis" : "grid" }, s);
+    el("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end" }, s).textContent = nf(t);
+  }
+  if (vals.every(v0 => v0 === 0)) el("text", { x: (L + W - Rm) / 2, y: T + (H - T - B) / 2, "text-anchor": "middle", class: "val" }, s).textContent = `Nenhum ${unitOne} em nenhuma visão`;
+  const band = (W - L - Rm) / VIEWS.length, bw = Math.min(24, band * 0.5);
+  VIEWS.forEach((k, i) => {
+    const cx = L + band * (i + .5), val = vals[i], y0 = y(0), y1 = y(val), h = y0 - y1;
+    if (h > 0.5) {
+      const r = Math.min(4, h, bw / 2), xL = cx - bw / 2, xR = cx + bw / 2;
+      el("path", { d: `M${xL},${y0}V${y1 + r}Q${xL},${y1} ${xL + r},${y1}H${xR - r}Q${xR},${y1} ${xR},${y1 + r}V${y0}Z`, class: `f-${k}` }, s);
+    }
+    el("text", { x: cx, y: y1 - 6, "text-anchor": "middle", class: "val" }, s).textContent = nf(val);
+    el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, s).textContent = LABEL[k];
+    const hit = el("rect", { x: cx - band / 2, y: T, width: band, height: H - T - B, fill: "transparent" }, s);
+    hit.addEventListener("pointermove", e => showTip(`<div class="row">${keyDot(k)}<b>${LABEL[k]}</b></div>${plural(val, unitOne, unitMany)}`, e.clientX, e.clientY));
+    hit.addEventListener("pointerleave", hideTip);
+  });
+}
+
+/* ---------- volume ao longo do tempo ---------- */
+function renderVolume(R) {
+  const box = $("#vol-chart"); box.innerHTML = "";
+  const pts = R.serie.pontos.map(p => ({ ...p, ms: Date.parse(p.t) })), step = R.serie.passo_s;
+  $("#vol-sub").textContent = `Eventos a cada ${step >= 60 ? nf(step / 60) + " min" : nf(step) + " s"}, por ferramenta. As faixas cinza são os cenários.`;
+  if (!pts.length) { box.innerHTML = `<p class="empty">Sem eventos para mostrar.</p>`; return; }
+  const W = Math.max(box.clientWidth, 300), H = 270, L = 40, Rm = 12, T = 24, B = 28;
+  const keys = ["snort", "cowrie", "integrado"];
+  const max = Math.max(1, ...pts.flatMap(p => keys.map(k => p[k])));
+  const ticks = yTicks(max), top = ticks[ticks.length - 1];
+  const t0 = pts[0].ms, t1 = pts[pts.length - 1].ms + step * 1000;
+  const x = ms => L + (ms - t0) / (t1 - t0) * (W - L - Rm);
+  const xc = p => x(p.ms + step * 500);
+  const y = v => T + (1 - v / top) * (H - T - B);
+  const s = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Volume de eventos ao longo do tempo por ferramenta" }, box);
+  for (const c of R._scn) {
+    const x0 = Math.max(L, x(c.a)), x1 = Math.min(W - Rm, Math.max(x(c.b), x0 + 2));
+    el("rect", { x: x0, y: T, width: x1 - x0, height: H - T - B, class: "band" }, s);
+    el("text", { x: x0 + 4, y: T - 8, class: "band-label" }, s).textContent = c.id;
+  }
+  for (const t of ticks) {
+    el("line", { x1: L, x2: W - Rm, y1: y(t) + .5, y2: y(t) + .5, class: t === 0 ? "axis" : "grid" }, s);
+    el("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end" }, s).textContent = nf(t);
+  }
+  const tt = timeTicks(t0, t1, Math.floor((W - L) / 90));
+  for (const t of tt.ticks) el("text", { x: x(t), y: H - 7, "text-anchor": "middle" }, s).textContent = tt.fmt(t);
+  for (const k of keys) {
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${xc(p).toFixed(1)},${y(p[k]).toFixed(1)}`).join("");
+    el("path", { d, fill: "none", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", class: `s-${k}` }, s);
+  }
+  const cross = el("line", { y1: T, y2: H - B, class: "cross", visibility: "hidden" }, s);
+  const dots = keys.map(k => el("circle", { r: 4, class: `dot f-${k}`, visibility: "hidden" }, s));
+  const hit = el("rect", { x: L, y: T, width: W - L - Rm, height: H - T - B, fill: "transparent" }, s);
+  hit.addEventListener("pointermove", e => {
+    const r = s.getBoundingClientRect(), ms = t0 + (e.clientX - r.left - L) / (W - L - Rm) * (t1 - t0);
+    const i = Math.min(pts.length - 1, Math.max(0, Math.floor((ms - t0) / (step * 1000)))), p = pts[i], cx = xc(p);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    keys.forEach((k, j) => { dots[j].setAttribute("cx", cx); dots[j].setAttribute("cy", y(p[k])); dots[j].setAttribute("visibility", "visible"); });
+    showTip(`<b>${hms(p.ms)}–${hms(p.ms + step * 1000)} UTC</b>` + keys.map(k => `<div class="row">${keyDot(k)}${LABEL[k]}: ${nf(p[k])}</div>`).join(""), e.clientX, e.clientY);
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); hideTip(); });
+}
+
+/* ---------- volume por tipo ---------- */
+function renderTypes(R) {
+  const box = $("#type-chart"), rows = R.por_tipo;
+  if (!rows.length) { box.innerHTML = `<p class="empty">Sem eventos.</p>`; return; }
+  const max = Math.max(...rows.map(r => r.n));
+  box.innerHTML = rows.map(r => `<div class="lbl" title="${esc(r.tipo)}">${keyDot(r.fonte)}<span>${esc(r.tipo)}</span></div>
+    <div class="track"><div class="bar k-${r.fonte}" style="width:${(r.n / max * 86).toFixed(2)}%"></div><span class="v">${nf(r.n)}</span></div>`).join("");
+}
+
+/* ---------- por cenário ---------- */
+function renderScenarios(R) {
+  const v = R.metricas.visoes, ks = ["snort", "cowrie", "integrado"];
+  const head = `<thead><tr><th>Cenário</th><th>Origem</th><th>Janela (UTC)</th>${ks.map(k => `<th class="n"><span class="th-key">${keyDot(k)}${LABEL[k]}</span></th>`).join("")}</tr></thead>`;
+  const body = R._scn.map(c => `<tr><td style="min-width:160px"><b>${esc(c.id)}</b> ${esc(c.nome)}</td><td class="num">${esc(c.ip_origem)}</td><td class="num" style="white-space:nowrap">${hms(c.a)}–${hms(c.b)}</td>` +
+    ks.map(k => { const d = v[k].por_cenario[c.id]; return d.detectado
+      ? `<td class="n">${nf(d.alertas)} <small style="color:var(--muted)">em ${fmtS(d.tempo_ate_alerta_s)}</small></td>`
+      : `<td class="n"><span class="status bad">${ICON.bad}não detectado</span></td>`; }).join("") + "</tr>").join("");
+  $("#scn").innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+/* ---------- eventos ---------- */
+const INT_LABEL = { honeypot: "honeypot", corroborado: "corroborado", prioridade: "pela prioridade" };
+function setupEventFilters(R) {
+  $("#f-scn").innerHTML = `<option value="">Todos os cenários</option>` + R._scn.map(c => `<option value="${esc(c.id)}">${esc(c.id)} ${esc(c.nome)}</option>`).join("") + `<option value="-">Fora de cenário</option>`;
+  for (const id of ["#f-src", "#f-scn", "#f-int"]) $(id).value = "";
+  $("#f-q").value = "";
+}
+function filterEvents() {
+  const R = state.R, src = $("#f-src").value, scn = $("#f-scn").value, it = $("#f-int").value, q = $("#f-q").value.trim().toLowerCase();
+  state.filtered = R._ev.filter(e =>
+    (!src || e.fonte === src) && (!scn || (scn === "-" ? !e.cenario : e.cenario === scn)) &&
+    (!it || (it === "in" ? !!e.integracao : !e.integracao)) &&
+    (!q || `${e.ip_origem} ${e.ip_destino} ${e.tipo} ${e.resumo} ${e.sessao || ""}`.toLowerCase().includes(q)));
+  state.page = 0; renderEvents();
+}
+function renderEvents() {
+  const list = state.filtered, n = list.length, pages = Math.max(1, Math.ceil(n / PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const rows = list.slice(state.page * PAGE, state.page * PAGE + PAGE);
+  $("#ev").innerHTML = `<thead><tr><th>Horário (UTC)</th><th>Fonte</th><th>Origem → destino</th><th>Evento</th><th>Cenário</th><th>Integração</th></tr></thead><tbody>` +
+    (rows.length ? rows.map(e => `<tr><td class="num">${hms(e.ms)}<span style="color:var(--muted)">.${String(e.ms % 1000).padStart(3, "0")}</span></td>
+      <td><span class="src">${keyDot(e.fonte)}${LABEL[e.fonte]}</span></td>
+      <td class="num" style="white-space:nowrap">${route(e)}</td>
+      <td style="min-width:200px">${esc(e.resumo)}</td>
+      <td>${e.cenario ? `<span class="pill">${esc(e.cenario)}</span>` : `<span style="color:var(--muted)">fora (FP)</span>`}</td>
+      <td>${e.integracao ? esc(INT_LABEL[e.integracao]) : `<span style="color:var(--muted)">descartado</span>`}</td></tr>`).join("")
+      : `<tr><td colspan="6" class="empty">Nenhum evento com esses filtros.</td></tr>`) + "</tbody>";
+  $("#pg-info").textContent = n ? `${nf(state.page * PAGE + 1)}–${nf(Math.min(n, (state.page + 1) * PAGE))} de ${nf(n)} eventos` : "0 eventos";
+  $("#pg-prev").disabled = state.page === 0; $("#pg-next").disabled = state.page >= pages - 1;
+  const R = state.R;
+  $("#ev-sub").textContent = `${plural(R._ev.length, "evento", "eventos")} no total: ${nf(R._lanes.snort.length)} do Snort e ${nf(R._lanes.cowrie.length)} do Cowrie.`;
+}
+
+/* ---------- integridade ---------- */
+const ICON = {
+  ok: `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.5" fill="var(--good)"/><path d="m4 7.2 2 2 4-4.4" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  bad: `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.5" fill="var(--critical)"/><path d="m4.6 4.6 4.8 4.8m0-4.8-4.8 4.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+};
+function renderHashes(R, verified) {
+  const label = { snort: "Log do Snort", cowrie: "Log do Cowrie", cenarios: "Cenários" };
+  if (verified) {
+    $("#hashes").innerHTML = `<thead><tr><th>Arquivo</th><th>Situação</th></tr></thead><tbody>` + verified.arquivos.map(f =>
+      `<tr><td><code>${esc(f.arquivo)}</code></td><td>${f.status === "OK" ? `<span class="status ok">${ICON.ok}íntegro</span>` : `<span class="status bad">${ICON.bad}${f.status === "AUSENTE" ? "ausente" : "alterado"}</span>`}</td></tr>`).join("") + "</tbody>";
+    $("#int-sub").textContent = verified.integro
+      ? `Verificado agora: os ${nf(verified.arquivos.length)} arquivos batem com o manifesto hashes.sha256.`
+      : "Atenção: há arquivos que não batem com o manifesto. Os dados desta análise não são mais confiáveis.";
+    return;
+  }
+  $("#hashes").innerHTML = `<thead><tr><th>Entrada</th><th>Arquivo</th><th class="n">Lidos</th><th class="n">Ignorados</th><th>SHA-256</th></tr></thead><tbody>` +
+    R.entradas.map(i => `<tr><td>${label[i.fonte] || esc(i.fonte)}</td><td><code>${esc(i.arquivo)}</code></td><td class="n">${nf(i.eventos)}</td><td class="n">${nf(i.ignoradas)}</td><td><code>${esc(i.sha256)}</code></td></tr>`).join("") + "</tbody>";
+  $("#int-sub").textContent = state.server
+    ? "SHA-256 de cada arquivo de entrada. Use “Verificar agora” para conferir todos os arquivos da análise com o manifesto."
+    : "SHA-256 de cada arquivo de entrada. Na pasta da análise, confira tudo com: sha256sum -c hashes.sha256";
+}
+
+/* ---------- montagem ---------- */
+function renderCharts() {
+  const R = state.R; if (!R) return;
+  renderTimeline(R);
+  renderColumns("#fp-chart", R, "falsos_positivos", "evento fora de cenário", "eventos fora de cenário");
+  renderColumns("#fn-chart", R, "falsos_negativos", "cenário não detectado", "cenários não detectados");
+  renderVolume(R);
+}
+function showResult(R) {
+  state.R = prepare(R);
+  $("#view-form").hidden = true; $("#view-result").hidden = false;
+  $("#example-notice").hidden = !R.exemplo;
+  $("#run-label").textContent = R.pasta ? `análise ${R.pasta}` : "";
+  renderLead(R); renderQ1(R); renderTypes(R); renderScenarios(R); renderHashes(R);
+  setupEventFilters(R); filterEvents();
+  requestAnimationFrame(renderCharts);
+  if (state.server && R.pasta) {
+    $("#dl-menu").hidden = false; $("#verify-btn").hidden = false;
+    const files = [["relatorio.html", "Relatório (abre sem servidor)"], ["eventos.csv", "Eventos"], ["metricas_por_cenario.csv", "Métricas por cenário"],
+      ["metricas.json", "Métricas"], ["resultado.json", "Resultado completo"], ["hashes.sha256", "Manifesto SHA-256"]];
+    $("#dl-list").innerHTML = files.map(([f, l]) => `<a role="menuitem" href="/saida/${encodeURIComponent(R.pasta)}/${f}">${l}<span>${f.split(".").pop().toUpperCase()}</span></a>`).join("");
+  }
+  scrollTo({ top: 0 });
+}
+function showForm() {
+  $("#view-result").hidden = true; $("#view-form").hidden = false;
+  $("#example-notice").hidden = !state.example;
+  $("#cancel-btn").hidden = !state.R; $("#run-label").textContent = "";
+  $("#dl-menu").hidden = true;
+  loadRuns();
+}
+
+/* ---------- formulário ---------- */
+function setFile(key, nome, texto, isExample = false) {
+  state.files[key] = { nome, texto };
+  const zone = $(`.drop[data-key="${key}"]`);
+  zone.classList.add("filled");
+  const kb = new Blob([texto]).size / 1024;
+  zone.querySelector(".file").innerHTML = `<b>${esc(nome)}</b> · ${kb < 1024 ? nf(kb, 1) + " KB" : nf(kb / 1024, 1) + " MB"}${isExample ? ` <span class="pill">teste</span>` : ""}`;
+}
+function setupForm() {
+  document.querySelectorAll(".drop").forEach(zone => {
+    const key = zone.dataset.key, input = zone.querySelector("input");
+    const read = f => { if (!f) return; const r = new FileReader(); r.onload = () => { state.example = false; $("#example-notice").hidden = true; setFile(key, f.name, r.result); }; r.readAsText(f); };
+    input.addEventListener("change", () => read(input.files[0]));
+    zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("over"); });
+    zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+    zone.addEventListener("drop", e => { e.preventDefault(); zone.classList.remove("over"); read(e.dataTransfer.files[0]); });
+  });
+  $("#example-btn").addEventListener("click", async () => {
+    try {
+      const r = await fetch("/api/exemplo"), d = await r.json();
+      if (!r.ok) throw new Error(d.erro);
+      for (const [k, f] of Object.entries(d)) setFile(k, f.nome, f.texto, true);
+      state.example = true; $("#example-notice").hidden = false; $("#form-err").hidden = true;
+    } catch (e) { formError("Não foi possível carregar os dados de teste: " + e.message); }
+  });
+  $("#cancel-btn").addEventListener("click", () => showResult(state.R));
+  $("#form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = state.files;
+    if (!f.cenarios) return formError("Falta o arquivo de cenários. Sem ele não dá para saber o que é detecção e o que é falso positivo.");
+    if (!f.snort && !f.cowrie) return formError("Carregue pelo menos um log, do Snort ou do Cowrie.");
+    const fd = new FormData(e.target), p = {};
+    for (const [k, v] of fd.entries()) p[k] = Number(v);
+    const btn = $("#run-btn"); btn.disabled = true; btn.textContent = "Analisando…"; $("#form-err").hidden = true;
+    try {
+      const r = await fetch("/api/analisar", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ arquivos: f, parametros: p, exemplo: state.example }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erro || r.statusText);
+      showResult(d);
+    } catch (err) { formError("A análise falhou: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = "Analisar"; }
+  });
+}
+function formError(msg) { const e = $("#form-err"); e.innerHTML = ICON.bad + `<span>${esc(msg)}</span>`; e.hidden = false; }
+async function loadRuns() {
+  if (!state.server) return;
+  try {
+    const runs = await (await fetch("/api/execucoes")).json();
+    $("#runs-sec").hidden = !runs.length;
+    $("#runs").innerHTML = runs.map(r => {
+      const d = r.pasta.replace(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d).*/, "$3/$2/$1 às $4:$5:$6");
+      return `<li><button type="button" data-run="${esc(r.pasta)}"><b>${esc(d)}</b><span>${plural(r.cenarios, "cenário", "cenários")}${r.reducao_fp != null ? ", FP −" + fmtPct(r.reducao_fp) : ""}${r.exemplo ? ", dados de teste" : ""}</span></button></li>`;
+    }).join("");
+  } catch { /* lista é opcional */ }
+}
+
+/* ---------- eventos globais ---------- */
+function setupGlobal() {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("cs-tema"); if (t) root.dataset.theme = t; } catch {}
+  $("#theme-btn").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("cs-tema", root.dataset.theme); } catch {}
+  });
+  $("#copy-btn").addEventListener("click", copyQ1);
+  $("#new-btn").addEventListener("click", showForm);
+  $("#runs").addEventListener("click", async e => {
+    const b = e.target.closest("[data-run]"); if (!b) return;
+    const r = await fetch("/api/execucao/" + encodeURIComponent(b.dataset.run));
+    if (r.ok) { state.example = false; showResult(await r.json()); }
+  });
+  $("#verify-btn").addEventListener("click", async () => {
+    const b = $("#verify-btn"); b.disabled = true;
+    try { const r = await fetch("/api/verificar/" + encodeURIComponent(state.R.pasta)); renderHashes(state.R, await r.json()); }
+    finally { b.disabled = false; }
+  });
+  const dlBtn = $("#dl-btn"), dlList = $("#dl-list");
+  dlBtn.addEventListener("click", () => { dlList.hidden = !dlList.hidden; dlBtn.setAttribute("aria-expanded", String(!dlList.hidden)); });
+  document.addEventListener("click", e => { if (!e.target.closest("#dl-menu")) { dlList.hidden = true; dlBtn.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { dlList.hidden = true; hideTip(); } });
+  ["#f-src", "#f-scn", "#f-int"].forEach(id => $(id).addEventListener("change", filterEvents));
+  let qt; $("#f-q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(filterEvents, 150); });
+  $("#pg-prev").addEventListener("click", () => { state.page--; renderEvents(); });
+  $("#pg-next").addEventListener("click", () => { state.page++; renderEvents(); });
+  let rt, lastW = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(renderCharts, 120); }).observe($("main"));
+}
+
+/* ---------- início ---------- */
+setupGlobal(); setupForm();
+const embedded = $("#dados").textContent.trim();
+if (embedded) {
+  showResult(JSON.parse(embedded));            // relatório estático
+} else if (location.protocol.startsWith("http")) {
+  state.server = true; $("#new-btn").hidden = false; showForm();
+} else {
+  $("#view-form").hidden = false;
+  formError("Abra o painel com: python cyber_sentinel.py painel");
+}
+})();
+</script>
+</body>
+</html>
